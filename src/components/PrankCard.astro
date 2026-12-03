@@ -1,0 +1,106 @@
+---
+import { Check, Copy, Eye, Trash2 } from "@lucide/astro";
+
+interface Props {
+  slug: string;
+  title: string;
+  tag: string;
+  description: string;
+  accent: "mint" | "blue" | "pink";
+}
+
+const { slug, title, tag, description, accent } = Astro.props;
+const scriptUrl = `https://pranks.codybarr.dev/${slug}.sh`;
+const installCommand = `curl -fsSL ${scriptUrl} | bash`;
+const uninstallCommand = `curl -fsSL ${scriptUrl} | bash -s -- --uninstall`;
+
+const tagColor = {
+  mint: "text-mint",
+  blue: "text-blue",
+  pink: "text-pink",
+}[accent];
+
+const buttonBase =
+  "group relative inline-grid size-8 cursor-pointer place-items-center rounded-lg border border-line bg-bg text-muted transition-colors duration-150 focus-visible:outline-none active:translate-y-px data-[copied=true]:border-mint data-[copied=true]:text-mint";
+const buttonClass = `${buttonBase} hover:border-mint hover:text-text focus-visible:border-mint`;
+const dangerButtonClass = `${buttonBase} hover:border-red hover:text-red focus-visible:border-red`;
+const iconSwapOut =
+  "size-3.5 transition-all duration-200 group-data-[copied=true]:scale-50 group-data-[copied=true]:opacity-0";
+const iconSwapIn =
+  "absolute size-3.5 scale-50 opacity-0 transition-all duration-200 group-data-[copied=true]:scale-100 group-data-[copied=true]:opacity-100";
+---
+
+<article
+  class="flex min-w-0 flex-col rounded-xl border border-line bg-bg2/60 transition-colors duration-150 hover:border-line-hi"
+  data-prank-card
+>
+  <header class="flex items-center gap-3 border-b border-line py-2.5 pr-2.5 pl-3.5">
+    <kbd
+      class={`grid h-7 min-w-11 flex-none place-items-center rounded-md border border-b-2 border-line bg-bg px-1.5 font-mono text-xs font-bold ${tagColor}`}
+      >{tag}</kbd
+    >
+    <h2 class="min-w-0 truncate text-[15px] font-semibold tracking-tight">{title}</h2>
+
+    <div class="ml-auto flex flex-none items-center gap-1.5">
+      <a href={`/${slug}.sh`} class={buttonClass} aria-label="View script">
+        <Eye class="size-3.5" />
+        <span class="snippet-tooltip">View script</span>
+      </a>
+      <button
+        class={buttonClass}
+        type="button"
+        aria-label="Copy install command"
+        data-copy-button
+        data-copy-value={installCommand}
+      >
+        <Copy class={iconSwapOut} />
+        <Check class={iconSwapIn} />
+        <span class="snippet-tooltip" data-tooltip>Copy install command</span>
+      </button>
+      <button
+        class={dangerButtonClass}
+        type="button"
+        aria-label="Copy uninstall command"
+        data-copy-button
+        data-copy-value={uninstallCommand}
+      >
+        <Trash2 class={iconSwapOut} />
+        <Check class={iconSwapIn} />
+        <span class="snippet-tooltip" data-tooltip>Copy uninstall command</span>
+      </button>
+    </div>
+  </header>
+
+  <pre
+    class="m-0 overflow-x-auto px-4 pt-3 pb-3.5 font-mono text-[12.5px] leading-[1.7]"><span class="text-dim select-none"># {description}</span>
+<span class="text-dim select-none">$ </span><span class="text-text">{installCommand}</span></pre>
+</article>
+
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-prank-card] [data-copy-button]")
+    .forEach((button) => {
+      const defaultLabel = button.getAttribute("aria-label") ?? "Copy command";
+      const tooltip = button.querySelector<HTMLElement>("[data-tooltip]");
+
+      const showLabel = (label: string) => {
+        button.setAttribute("aria-label", label);
+        if (tooltip) tooltip.textContent = label;
+      };
+
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copyValue ?? "");
+          button.dataset.copied = "true";
+          showLabel("Copied");
+        } catch {
+          showLabel("Copy failed");
+        }
+
+        window.setTimeout(() => {
+          button.dataset.copied = "false";
+          showLabel(defaultLabel);
+        }, 1600);
+      });
+    });
+</script>

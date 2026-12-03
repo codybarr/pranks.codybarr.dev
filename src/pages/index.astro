@@ -1,87 +1,90 @@
 ---
-import CodeSnippet from "../components/CodeSnippet.astro";
+import PrankCard from "../components/PrankCard.astro";
 import "../styles/global.css";
+
+const pranks = [
+  { slug: "pirate", tag: "ai", title: "Pirate AI", description: "their AI assistant answers like a sarcastic pirate" },
+  { slug: "dadjokes", tag: "joke", title: "Dad jokes", description: "a dad joke notification every 5 minutes" },
+  { slug: "mystery-say", tag: "say", title: "Mystery mutter", description: "their Mac quietly says \"hmm\" about twice an hour" },
+  { slug: "simulation", tag: "day", title: "Simulation counter", description: "new terminals report which day of the simulation it is" },
+  { slug: "cow", tag: "moo", title: "Encouraging cow", description: "a cow cheers them on in every new terminal" },
+  { slug: "rickroll", tag: "rick", title: "Rickroll wallpaper", description: "never gonna give up their desktop wallpaper" },
+  { slug: "achievements", tag: "🏆", title: "Achievements", description: "achievements for uptime, open tabs and late nights" },
+  { slug: "aliases", tag: "git", title: "Friendly aliases", description: "git, ls and cd .. cheer them on (and still work)" },
+] as const;
+
+const accents = ["mint", "blue", "pink"] as const;
+
+const tips = [
+  { key: "curl", title: "One line to install", body: "Paste it in their terminal while they grab a coffee." },
+  { key: "undo", title: "One line to undo", body: "The trash button copies the uninstall command. Everything comes back as it was." },
+  { key: ".sh", title: "Read before you run", body: "The eye button opens the script. Nothing needs sudo." },
+];
 ---
 
 <html lang="en" class="min-h-full scheme-dark">
   <head>
     <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>Cody's Pranks</title>
-    <meta
-      name="description"
-      content="Cody's Pranks — Harmless terminal mischief"
-    />
+    <meta name="description" content="Cody's Pranks — Harmless terminal mischief" />
   </head>
-  <body
-    class="prank-page-background min-h-full overflow-x-hidden font-sans text-[#f4f7f5]"
-  >
-    <div
-      class="relative isolate grid min-h-screen place-items-center px-5 py-8 before:pointer-events-none before:fixed before:inset-[-20%] before:-z-10 before:bg-[radial-gradient(circle_at_30%_35%,rgba(91,140,255,0.22),transparent_18%),radial-gradient(circle_at_70%_60%,rgba(125,211,199,0.18),transparent_20%)] before:opacity-[0.85] before:blur-[60px] before:content-[''] after:pointer-events-none after:fixed after:inset-[-20%] after:-z-10 after:bg-[radial-gradient(circle_at_65%_30%,rgba(214,168,95,0.14),transparent_16%),radial-gradient(circle_at_35%_75%,rgba(125,211,199,0.12),transparent_20%)] after:opacity-[0.85] after:blur-[60px] after:content-[''] max-sm:px-4 max-sm:py-6"
-    >
-      <main class="w-full max-w-220">
-        <header class="mb-7">
-          <h1 class="text-[clamp(3rem,8vw,5.5rem)] leading-[0.96]">
-            Cody's Pranks
-          </h1>
-          <p class="mt-4.5 text-[1.05rem] leading-[1.6] text-[#b7c4c7]">
-            Tiny scripts. Simple pranks. Hilarious outcomes.
-          </p>
-        </header>
+  <body class="prank-page-background min-h-full overflow-x-hidden font-sans text-text antialiased">
+    <div class="mx-auto flex min-h-svh max-w-330 flex-col gap-14 px-14 pt-7 pb-10 max-md:gap-10 max-md:px-5 max-md:pt-5">
+      <header class="flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-2.5 font-mono text-lg font-bold">
+          <span aria-hidden="true">🃏</span>
+          cody's pranks
+        </a>
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-mint/35 bg-mint/8 px-3 py-0.5 font-mono text-[11px] font-medium tracking-[0.06em] text-mint uppercase"
+        >
+          <span class="pulse-dot size-1.75 rounded-full bg-mint"></span>
+          all reversible
+        </span>
+      </header>
 
-        <section class="flex flex-col gap-4">
-          <CodeSnippet
-            label="Code example for running pirate.sh"
-            href="/pirate.sh"
-            uninstallCommand="curl -fsSL https://pranks.codybarr.dev/pirate.sh | bash -s -- --uninstall"
-            >curl -fsSL https://pranks.codybarr.dev/pirate.sh | bash</CodeSnippet
-          >
-          <CodeSnippet
-            label="Code example for running dadjokes.sh"
-            href="/dadjokes.sh"
-            uninstallCommand="curl -fsSL https://pranks.codybarr.dev/dadjokes.sh | bash -s -- --uninstall"
-            >curl -fsSL https://pranks.codybarr.dev/dadjokes.sh | bash</CodeSnippet
-          >
-          <CodeSnippet
-            label="Code example for running mystery-say.sh"
-            href="/mystery-say.sh"
-            uninstallCommand="curl -fsSL https://pranks.codybarr.dev/mystery-say.sh | bash -s -- --uninstall"
-            >curl -fsSL https://pranks.codybarr.dev/mystery-say.sh | bash</CodeSnippet
-          >
-          <CodeSnippet
-            label="Code example for running simulation.sh"
-            href="/simulation.sh"
-            uninstallCommand="curl -fsSL https://pranks.codybarr.dev/simulation.sh | bash -s -- --uninstall"
-            >curl -fsSL https://pranks.codybarr.dev/simulation.sh | bash</CodeSnippet
-          >
-          <CodeSnippet
-            label="Code example for running cow.sh"
-            href="/cow.sh"
-            uninstallCommand="curl -fsSL https://pranks.codybarr.dev/cow.sh | bash -s -- --uninstall"
-            >curl -fsSL https://pranks.codybarr.dev/cow.sh | bash</CodeSnippet
-          >
-          <CodeSnippet
-            label="Code example for running rickroll.sh"
-            href="/rickroll.sh"
-            uninstallCommand="curl -fsSL https://pranks.codybarr.dev/rickroll.sh | bash -s -- --uninstall"
-            >curl -fsSL https://pranks.codybarr.dev/rickroll.sh | bash</CodeSnippet
-          >
-          <CodeSnippet
-            label="Code example for running achievements.sh"
-            href="/achievements.sh"
-            uninstallCommand="curl -fsSL https://pranks.codybarr.dev/achievements.sh | bash -s -- --uninstall"
-            >curl -fsSL https://pranks.codybarr.dev/achievements.sh | bash</CodeSnippet
-          >
-          <CodeSnippet
-            label="Code example for running aliases.sh"
-            href="/aliases.sh"
-            uninstallCommand="curl -fsSL https://pranks.codybarr.dev/aliases.sh | bash -s -- --uninstall"
-            >curl -fsSL https://pranks.codybarr.dev/aliases.sh | bash</CodeSnippet
-          >
+      <main class="flex flex-col gap-10">
+        <section class="max-w-180">
+          <p class="mb-3.5 font-mono text-xs tracking-[0.12em] text-mint uppercase">
+            macOS · harmless · one line each
+          </p>
+          <h1 class="text-[64px] leading-[1.02] font-[750] tracking-[-0.04em] max-md:text-[44px] max-sm:text-[36px]">
+            Tiny scripts.<br /><span class="gradient-text">Hilarious outcomes.</span>
+          </h1>
+          <p class="mt-5.5 max-w-[34em] text-lg leading-[1.55] text-muted max-sm:text-base">
+            Pick a prank, copy the command, and paste it into a coworker's terminal. Each one
+            undoes itself with <code class="font-mono text-[0.92em] text-text">--uninstall</code>.
+          </p>
+        </section>
+
+        <section class="grid grid-cols-2 gap-3 max-lg:grid-cols-1" aria-label="Pranks">
+          {pranks.map((prank, i) => <PrankCard {...prank} accent={accents[i % accents.length]} />)}
         </section>
       </main>
+
+      <footer>
+        <ul class="m-0 grid list-none grid-cols-3 gap-3 p-0 max-md:grid-cols-1">
+          {
+            tips.map((tip, i) => (
+              <li class="flex items-start gap-3 rounded-xl border border-line bg-bg2/60 p-3.5">
+                <kbd
+                  class={`grid h-7.5 min-w-10.5 flex-none place-items-center rounded-md border border-b-2 border-line bg-bg px-1.5 font-mono text-xs font-bold ${["text-mint", "text-blue", "text-pink"][i % 3]}`}
+                >
+                  {tip.key}
+                </kbd>
+                <div>
+                  <b class="mb-0.5 block text-sm">{tip.title}</b>
+                  <span class="block text-[13px] leading-[1.45] text-muted">{tip.body}</span>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </footer>
     </div>
   </body>
 </html>
