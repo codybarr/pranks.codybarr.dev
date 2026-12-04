@@ -3,7 +3,28 @@ import PrankCard from "../components/PrankCard.astro";
 import "../styles/global.css";
 
 const pranks = [
-  { slug: "pirate", tag: "ai", title: "Pirate AI", description: "their AI assistant answers like a sarcastic pirate" },
+  {
+    slug: "agent-persona",
+    tag: "ai",
+    title: "Agent persona",
+    description: "their AI agent gets a dramatic new personality",
+    variants: {
+      flag: "--persona",
+      label: "Persona",
+      options: [
+        { value: "pirate", label: "🏴‍☠️ Sarcastic pirate", description: "their AI agent is a pirate captain who is NOT impressed" },
+        { value: "shakespeare", label: "🎭 Shakespearean tragedian", description: "every bug is a tragedy, every fix a sonnet" },
+        { value: "nature-doc", label: "🦒 Nature documentary", description: "their AI agent narrates them like a rare creature" },
+        { value: "sportscaster", label: "📣 Sportscaster", description: "play-by-play of every commit, IN CAPITALS" },
+        { value: "noir", label: "🕵️ Noir detective", description: "the codebase is a rain-slicked city full of suspects" },
+        { value: "butler", label: "🎩 Disapproving butler", description: "\"A bold choice, sir, if I may say so\"" },
+        { value: "reality-star", label: "💅 Reality TV star", description: "gasps, confessionals and merge-conflict drama" },
+        { value: "villain", label: "🦹 Supervillain", description: "every fix is part of the master plan. Mwahaha." },
+        { value: "haiku", label: "🧘 Zen haiku master", description: "serene, slightly smug, ends every reply with a haiku" },
+        { value: "random", label: "🎲 Surprise me", description: "a random persona, chosen at install time" },
+      ],
+    },
+  },
   { slug: "dadjokes", tag: "joke", title: "Dad jokes", description: "a dad joke notification every 5 minutes" },
   { slug: "mystery-say", tag: "say", title: "Mystery mutter", description: "their Mac quietly says \"hmm\" about twice an hour" },
   { slug: "simulation", tag: "day", title: "Simulation counter", description: "new terminals report which day of the simulation it is" },
@@ -62,7 +83,15 @@ const tips = [
         </section>
 
         <section class="grid grid-cols-2 gap-3 max-lg:grid-cols-1" aria-label="Pranks">
-          {pranks.map((prank, i) => <PrankCard {...prank} accent={accents[i % accents.length]} />)}
+          {
+            pranks.map((prank, i) => (
+              <PrankCard
+                {...prank}
+                accent={accents[i % accents.length]}
+                class={"variants" in prank ? "col-span-full" : ""}
+              />
+            ))
+          }
         </section>
       </main>
 
